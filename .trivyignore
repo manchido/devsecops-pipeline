@@ -1,0 +1,26 @@
+# Accepted risks for the DevSecOps learning pipeline.
+# Each entry must be reviewed when the base image or Spring Boot version changes.
+# Remove an entry as soon as a fix is available within the current versions.
+
+# busybox / ssl_client in the Alpine base image: fixed packages (r33, r35) not yet
+# available in the base image's package index. Re-check after a base image update.
+CVE-2026-124747
+CVE-2026-38754
+
+# Spring Boot 2.7.18 is the last 2.x release. These CVEs are fixed only in Spring Boot 3.x or 4.x,
+# which require Java 17+ and javax-to-jakarta migration.
+CVE-2025-22235
+CVE-2026-40973
+
+# Spring Framework 5.3.x. Fixes exist only in Spring 6.x or 7.x. Upgrade to Spring Boot 3.x to clear.
+CVE-2025-41249
+CVE-2026-41850
+CVE-2026-41842
+CVE-2026-41845
+CVE-2026-47884
+CVE-2016-1000027
+CVE-2024-38816
+CVE-2024-38819
+
+# spring-expression: no fixed version published yet.
+CVE-2026-41849
