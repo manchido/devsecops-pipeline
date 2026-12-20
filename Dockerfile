@@ -1,4 +1,4 @@
-FROM eclipse-temurin:11-jdk-alpine AS build
+FROM amazoncorretto:11-alpine-jdk AS build
 WORKDIR /app
 
 COPY mvnw .
@@ -9,7 +9,7 @@ COPY src src
 RUN ./mvnw package
 COPY target/*.jar app.jar
 
-FROM eclipse-temurin:11-jre-alpine
+FROM amazoncorretto:11-alpine-jdk
 VOLUME /tmp
 RUN addgroup --system javauser && adduser -S -s /bin/false -G javauser javauser
 WORKDIR /app
