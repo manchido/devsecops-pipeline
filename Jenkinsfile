@@ -58,7 +58,9 @@ pipeline {
         stage('Docker  Push') {
             steps {
                 withVault(configuration: [skipSslVerification: true, timeout: 60, vaultCredentialId: 'vault-cred', vaultUrl: 'http://127.0.0.1:8200'], vaultSecrets: [[path: 'secrets/creds/docker', secretValues: [[vaultKey: 'username'], [vaultKey: 'password']]]]) {
-                    sh 'echo "$password" | docker login -u "$username" --password-stdin'
+                    // set +x stops Jenkins from printing the command, which would expose the password in the log
+                    sh '''set +x
+                    echo "$password" | docker login -u "$username" --password-stdin'''
                     sh 'docker push chidoziemelvin/sprint-boot-app:v1.$BUILD_ID'
                     sh 'docker push chidoziemelvin/sprint-boot-app:latest'
                     sh 'docker rmi chidoziemelvin/sprint-boot-app:v1.$BUILD_ID chidoziemelvin/sprint-boot-app:latest'
