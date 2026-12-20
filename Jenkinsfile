@@ -47,7 +47,7 @@ pipeline {
         stage('Image Scan') {
             steps {
                 // --exit-code 1 makes Trivy fail the stage when HIGH or CRITICAL vulnerabilities are found
-      	        sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL --format template --template "@/usr/local/share/trivy/templates/html.tpl" -o report.html chidoziemelvin/sprint-boot-app:latest'
+      	        sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL --format template --template "@templates/html.tpl" -o report.html chidoziemelvin/sprint-boot-app:latest'
             }
         }
         stage('Upload Scan report to AWS S3') {
